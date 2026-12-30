@@ -1,0 +1,14 @@
+Ciao! restaurant and takeaway website demonstration
+
+Stock photography from Unsplash. Licence: https://unsplash.com/license
+Downloaded for the showcase; photographs are illustrative, not representations
+of food sold by an actual Ciao! restaurant.
+
+pizza.jpg: https://images.unsplash.com/photo-1513104890138-7c749659a591
+margherita.jpg: https://images.unsplash.com/photo-1574071318508-1cdbab80d002
+pepperoni.jpg: https://images.unsplash.com/photo-1628840042765-356cda07504e
+fries.jpg: https://images.unsplash.com/photo-1573080496219-bb080dd4f877
+restaurant.jpg: https://images.unsplash.com/photo-1552566626-52f8b828add9
+
+Ciao! is a fictional showcase. Menu descriptions, prices, offers and allergen
+notes are demonstration content, not a real food-ordering service.

@@ -1,0 +1,46 @@
+import { websiteContacts } from './helpers/enquiry'
+import {test,expect} from '@playwright/test'
+import {readFile} from 'node:fs/promises'
+test('coffee shop discovery, menu, pages and saved website enquiry',async({page})=>{
+ await page.setViewportSize({width:390,height:844})
+ await page.goto('/website-studio')
+ await page.getByLabel('What type of business do you have?').selectOption('coffee')
+ await page.getByRole('button',{name:'Explore my website preview'}).click()
+ await expect(page).toHaveURL(/\/preview\/coffee$/)
+ await expect(page.getByRole('heading',{level:1})).toContainText('Stay a while.')
+ await page.locator('img').evaluateAll(async imgs=>{await Promise.all(imgs.map(img=>{(img as HTMLImageElement).loading='eager';return (img as HTMLImageElement).decode()}))})
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+ await page.screenshot({path:'../test-results/coffee-mobile.png',fullPage:true})
+ await page.getByRole('navigation',{name:'Coffee shop navigation'}).getByRole('link',{name:'The menu'}).click()
+ await page.getByRole('button',{name:'From the counter',exact:true}).click()
+ await expect(page.locator('.coffee-menu article')).toHaveCount(2)
+ await page.getByRole('button',{name:'Coffee',exact:true}).click()
+ await expect(page.locator('.coffee-menu article')).toHaveCount(4)
+ await page.getByRole('link',{name:'Our story',exact:true}).click()
+ await expect(page.getByRole('heading',{level:1})).toContainText('your morning cup.')
+ await page.getByRole('link',{name:'Visit us',exact:true}).click()
+ await page.getByText('Can I order through this preview?').click()
+ await expect(page.getByText('This sample lets you explore the menu.',{exact:false})).toBeVisible()
+ await page.getByRole('link',{name:'Get a free quote'}).click()
+ await websiteContacts(page, 'Coffee showcase test', 'coffee@example.test')
+ await expect(page.getByLabel('Website design preference', { exact: true })).toHaveValue('coffee')
+ for (let i = 0; i < 5; i++) await page.getByRole('button', { name: 'Next', exact: false }).click()
+ await page.getByRole('button', { name: 'Send enquiry & see my estimate', exact: false }).click()
+ await expect(page.getByRole('heading',{name:'Your enquiry is in.'})).toBeVisible()
+ await page.goto('/quote-inbox')
+ await page.getByLabel('Password').fill((await readFile('../.local/e2e-admin-key.txt','utf8')).trim())
+ await page.getByRole('button',{name:'Open inbox'}).click()
+ const card=page.getByRole('article').filter({hasText:'coffee@example.test'})
+ await card.getByText('View business details & chosen design').click()
+ await expect(card.getByRole('link',{name:'Open their chosen website'})).toHaveAttribute('href','/preview/coffee')
+ await expect(card.getByRole('button',{name:'Download business brochure'})).toBeHidden()
+ await page.setViewportSize({width:1440,height:1000})
+ await page.goto('/preview/coffee')
+ await page.evaluate(()=>document.fonts.ready)
+ await page.locator('img').evaluateAll(async imgs=>{await Promise.all(imgs.map(img=>{(img as HTMLImageElement).loading='eager';return (img as HTMLImageElement).decode()}))})
+ await page.screenshot({path:'../test-results/coffee-desktop.png',fullPage:true})
+})
+
+
+
+

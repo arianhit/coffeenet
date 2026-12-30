@@ -1,0 +1,172 @@
+@import './salon-fonts.css';
+/* Scoped to Coffeenet; each business preview retains its own identity. */
+.coffeenet-site{font-family:'Manrope',sans-serif;color:#183b3c;background:#faf8f2;--color-brand-navy:#183b3c;--color-brand-navy-dark:#102c2d;--color-brand-orange:#ad482e;--color-brand-orange-dark:#863520;--color-brand-orange-soft:#f7e7dc;--color-brand-soft:#f0efe6;--color-brand-muted:#586967;--color-brand-surface:#faf8f2;-webkit-font-smoothing:antialiased}
+.coffeenet-site h1,.coffeenet-site h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-.035em;line-height:1.08}.coffeenet-site h1{font-size:clamp(46px,5.2vw,76px)}.coffeenet-site .section-title{font-size:clamp(36px,3.6vw,53px)}.coffeenet-site h3{letter-spacing:-.025em}.coffeenet-site .hero-emphasis{font-family:'Cormorant Garamond',Georgia,serif;color:#ad482e;font-weight:400}.coffeenet-site .eyebrow{font-size:10px;font-weight:600;letter-spacing:.22em}.coffeenet-site .home-hero{background:radial-gradient(ellipse at 85% 35%,#eae3d4,transparent 60%),#faf8f2}.coffeenet-site .home-hero h1{font-size:clamp(49px,5.2vw,76px);line-height:1.02}.coffeenet-site .home-hero p.text-lg{font-size:16px;line-height:1.9}.coffeenet-site .pricing-intro{background:radial-gradient(ellipse at 75% 20%,#ece4d580,transparent 65%)}
+.coffeenet-site>header{background:#fffdf9f5;border-color:#d7cbbb;box-shadow:0 5px 24px #183b3c06}.coffeenet-site>header>div:first-child{background:linear-gradient(90deg,#183b3c,#183b3c 65%,#ae8b59);height:2px}.coffeenet-site nav[aria-label="Main navigation"]{background:transparent;border:none;gap:2px}.coffeenet-site nav[aria-label="Main navigation"] a{font-size:12px;font-weight:500;letter-spacing:.3px;border-radius:5px}.coffeenet-site nav[aria-label="Main navigation"] a[aria-current=page]{background:#eee7da;color:#76572f;box-shadow:none}.coffeenet-site #mobile-navigation{background:#fffdf9}.coffeenet-site #mobile-navigation a{border-radius:5px;font-weight:500}
+.coffeenet-site .coffeenet-button,.coffeenet-site .studio-primary,.coffeenet-site .studio-secondary{border-radius:6px;min-height:51px;padding:14px 23px;font-size:12px;letter-spacing:.35px;font-weight:600;transition:background .2s,box-shadow .2s,transform .2s}.coffeenet-site .coffeenet-button-primary,.coffeenet-site .studio-primary{background:linear-gradient(120deg,#9a6d39,#815529);color:white;border:1px solid #a78559;box-shadow:0 5px 16px #79582c18}.coffeenet-site .coffeenet-button-primary:hover,.coffeenet-site .studio-primary:hover{background:#863520;box-shadow:0 7px 22px #79582c25;transform:translateY(-1px)}.coffeenet-site .coffeenet-button-secondary,.coffeenet-site .studio-secondary{border:1px solid #c9bda9;background:#fffdf9;color:#183b3c}.coffeenet-site .coffeenet-button-secondary:hover,.coffeenet-site .studio-secondary:hover{background:#eee7da}.coffeenet-site a.preview-enquiry{background:#855c2f;border:1px solid #b79970;font:600 12px 'Manrope',sans-serif;letter-spacing:.2px;border-radius:6px;box-shadow:0 4px 14px #79582c15}.coffeenet-site a.preview-enquiry:hover{background:#863520}.coffeenet-site .home-secondary{font-size:12px;font-weight:500}.coffeenet-site .card{border-color:#ddd3c5;border-radius:12px;box-shadow:0 10px 30px #183b3c05}.coffeenet-site #website-previews article{border-color:#ded4c6;border-radius:12px;box-shadow:0 10px 30px #183b3c05}.coffeenet-site #website-previews h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:37px;font-weight:500}.coffeenet-site .showcase-slide{border-radius:160px 160px 10px 10px;border:1px solid #b9a582;box-shadow:9px 10px 0 #e9e2d6}.coffeenet-site .showcase-caption>h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:43px;color:white}.coffeenet-site .showcase-controls button{border-color:#cabb9f;background:#fffdf8}.coffeenet-site .showcase-dots button[aria-pressed=true]:after{background:#ad482e}
+.coffeenet-site input:not([type=checkbox]):not([type=radio]):not([type=range]),.coffeenet-site textarea,.coffeenet-site select{font-family:'Manrope',sans-serif;border:1px solid #cdbfa9;border-radius:6px;background-color:#fffdf9;color:#183b3c;padding:16px;font-size:14px;min-height:55px;box-shadow:inset 0 1px 3px #57452205;transition:border-color .2s,box-shadow .2s}.coffeenet-site select{appearance:none;padding-right:46px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23916332' stroke-width='1.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-position:right 16px center;background-repeat:no-repeat}.coffeenet-site select:hover{border-color:#ad482e;background-color:#f8f3e9}.coffeenet-site :is(input,select,textarea):focus-visible{outline:2px solid #ad482e;outline-offset:3px;border-color:#ad482e}.coffeenet-site select option{background:#fffdf9;color:#183b3c;padding:15px}.coffeenet-site .picker-copy form{background:#ffffff70;padding:25px;border:1px solid #ded4c6;border-radius:10px;box-shadow:0 12px 35px #183b3c05}.coffeenet-site .picker-copy label{font-size:13px;letter-spacing:.3px}.coffeenet-site .picker-photo{border-radius:150px 150px 10px 10px}.coffeenet-site .review-input::placeholder{color:#7e817f}
+@supports(appearance:base-select){.coffeenet-site select,.coffeenet-site select::picker(select){appearance:base-select}.coffeenet-site select{background-image:none;padding-right:16px;align-items:center}.coffeenet-site select::picker-icon{color:#ad482e;transition:rotate .2s}.coffeenet-site select:open::picker-icon{rotate:180deg}.coffeenet-site select::picker(select){background:#fffdf9;border:1px solid #cdbfa9;border-radius:7px;padding:6px;margin-top:7px;box-shadow:0 18px 45px #183b3c20;font:13px 'Manrope',sans-serif}.coffeenet-site select option{padding:15px;min-height:48px;border-radius:3px;gap:12px}.coffeenet-site select option:hover,.coffeenet-site select option:focus{background:#eee7da;outline:none}.coffeenet-site select option:checked{background:#eae2d3}.coffeenet-site select option::checkmark{color:#ad482e}}
+@media(max-width:640px){.coffeenet-site .home-hero h1{font-size:53px}.coffeenet-site h1{font-size:46px}.coffeenet-site .showcase-slide{border-radius:110px 110px 8px 8px;box-shadow:5px 6px 0 #e9e2d6}.coffeenet-site .picker-copy form{padding:20px 16px}.coffeenet-site input:not([type=checkbox]):not([type=radio]):not([type=range]),.coffeenet-site select,.coffeenet-site textarea{font-size:16px}.coffeenet-site .coffeenet-button{padding-inline:18px}}
+@media(prefers-reduced-motion:reduce){.coffeenet-site *{transition:none!important}.coffeenet-site .coffeenet-button:hover,.coffeenet-site .studio-primary:hover{transform:none}}
+@supports(appearance:base-select){.coffeenet-site select{display:flex;justify-content:space-between;gap:12px}.coffeenet-site select::picker-icon{margin-left:auto;flex-shrink:0}}
+.coffeenet-site .picker-copy h1 em{color:#ad482e;font-family:'Cormorant Garamond',Georgia,serif}
+
+/* Warm, confident agency identity with clear paths from inspiration to enquiry. */
+.enquiry-page { background: radial-gradient(ellipse at 0 10%, #e7eddf 0, transparent 55%), #faf8f2; }
+.coffeenet-call { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 12px 19px; border: 1px solid #183b3c45; border-radius: 999px; color: #183b3c; background: #eaf0e3; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.coffeenet-call:hover { background: #dbe7d1; }
+.confidence-card .coffeenet-call { background: #ffffff10; border-color: #ffffff60; color: #fff; }
+.confidence-card .coffeenet-call:hover { background: #ffffff20; }
+.coffeenet-site > header > .header-contact-bar:first-child { height: auto; background: #183b3c; color: white; }
+.header-contact-bar > div { min-height: 46px; }
+.header-contact-bar > div > span { font-size: 12px; color: #e0e9e7; }
+.header-contact-bar .coffeenet-call { min-height: 44px; padding: 8px 0; border: none; background: transparent; color: #fff; font-size: 14px; }
+.header-enquiry { font-size: 12px; text-decoration: underline; text-underline-offset: 4px; }
+.coffeenet-site .header-button-call { min-height: 36px; padding: 4px 12px; background: transparent; border: none; font-size: 14px; }
+.demo-contact-actions { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+.demo-contact-actions .coffeenet-call { background: #fffdf9; border-color: #b6a07a; color: #183b3c; font: 700 13px/1.4 'Manrope', Arial, sans-serif; }
+@media (max-width: 640px) { .demo-contact-actions { justify-content: center; width: 100%; } .demo-contact-actions .coffeenet-call, .demo-contact-actions a.preview-enquiry { flex: 1; padding-inline: 12px; min-height: 46px; font-size: 12px; } :is(.salon-demo-bar, .coffee-demo-bar, .garage-demo-bar, .barber-demo-bar, .contract-demo-bar, .food-demo-bar) { flex-wrap: wrap; gap: 8px; } }
+@media (max-width: 640px) { .header-contact-bar > div > span { display: none; } .header-contact-bar > div > div { width: 100%; justify-content: space-between; gap: 10px; } .header-contact-bar .coffeenet-call { font-size: 13px; } .header-enquiry { font-size: 11px; } }
+.enquiry-layout { display: grid; grid-template-columns: .85fr 1.15fr; align-items: start; gap: clamp(32px, 5vw, 72px); }
+.enquiry-intro { padding-top: 32px; }
+.coffeenet-site .enquiry-intro h1 { font-size: clamp(42px, 4.4vw, 62px); }
+.enquiry-reassurance { display: flex; gap: 16px; margin-top: 30px; padding: 22px; border: 1px solid #183b3c15; border-radius: 18px; background: #ffffff70; }
+.enquiry-reassurance > span { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: #183b3c; color: #fff; font-size: 22px; }
+.enquiry-reassurance strong { font-size: 14px; }
+.enquiry-reassurance p { color: #586967; font-size: 13px; line-height: 1.8; margin-top: 6px; }
+.enquiry-promises { display: grid; gap: 16px; margin-top: 28px; font-size: 13px; line-height: 1.7; }
+.enquiry-preview-link { display: inline-flex; gap: 16px; margin-top: 32px; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
+.enquiry-form { min-width: 0; padding: clamp(24px, 3vw, 40px); background: #fffdf9; border: 1px solid #183b3c18; border-radius: 26px; box-shadow: 0 24px 70px #183b3c09; }
+.enquiry-form-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.coffeenet-site .enquiry-form-heading h2 { font-size: 32px; margin-top: 10px; }
+.enquiry-time { font-size: 11px; color: #183b3c; background: #eaf0e3; border-radius: 999px; padding: 9px 12px; }
+.enquiry-form-note { font-size: 12px; line-height: 1.7; color: #586967; margin: 15px 0 28px; }
+.enquiry-fields { display: grid; gap: 24px; }
+.enquiry-fields > [hidden] { display: none; }
+.requirement-options { display: grid; gap: 12px; margin-top: 18px; }
+.requirement-options label { display: flex; align-items: center; gap: 14px; padding: 18px; border: 1px solid #183b3c25; border-radius: 14px; cursor: pointer; }
+.requirement-options label:hover, .requirement-options .is-selected { background: #eaf0e3; border-color: #183b3c; }
+.requirement-options input { accent-color: #183b3c; width: 18px; height: 18px; flex-shrink: 0; }
+.requirement-options strong { font-size: 14px; }
+.requirement-options small { display: block; font-size: 12px; color: #586967; line-height: 1.7; margin-top: 6px; }
+.enquiry-estimate { background: #183b3c; color: white; border-radius: 18px; padding: 24px; margin-bottom: 24px; }
+.enquiry-estimate > strong { display: block; font-size: clamp(27px, 4vw, 40px); margin-block: 14px; letter-spacing: -.04em; }
+.enquiry-estimate > p:not(.eyebrow) { font-size: 14px; line-height: 1.7; }
+.enquiry-estimate small { display: block; font-size: 11px; line-height: 1.9; color: #e0e9e7; margin-top: 14px; }
+.enquiry-step-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.enquiry-progress { display: flex; gap: 7px; margin: 18px 0 26px; }
+.enquiry-progress span { height: 5px; flex: 1; border-radius: 8px; background: #183b3c15; }
+.enquiry-progress .is-complete { background: #ad482e; }
+.enquiry-form-heading h2:focus { outline: none; }
+.enquiry-step-actions { position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 20; display: flex; align-items: center; gap: 12px; margin-top: 28px; padding: 12px; background: #fffdf9; border: 1px solid #183b3c18; border-radius: 18px; box-shadow: 0 8px 28px #183b3c15; }
+.enquiry-form-heading { scroll-margin-top: 140px; }
+.coffeenet-site .enquiry-step-actions .enquiry-submit { margin-top: 0; flex: 1; width: auto; }
+.enquiry-step-actions .studio-secondary { flex-shrink: 0; }
+.enquiry-summary > div { display: flex; align-items: start; justify-content: space-between; gap: 20px; border-bottom: 1px solid #183b3c15; padding: 18px 0; font-size: 13px; }
+.enquiry-summary > div > div { min-width: 0; }
+.enquiry-summary p { white-space: pre-wrap; overflow-wrap: anywhere; color: #586967; line-height: 1.8; margin-top: 6px; }
+.enquiry-summary button { min-height: 44px; color: #ad482e; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.enquiry-fields .studio-label { font-size: 13px; }
+.coffeenet-site .enquiry-form :is(input, textarea, select) { border-color: #183b3c30; border-radius: 12px; background-color: #fff; padding: 14px 16px; font-size: 14px; }
+.coffeenet-site .enquiry-form textarea { resize: vertical; min-height: 115px; }
+.coffeenet-site .enquiry-form [aria-invalid=true] { border-color: #ad482e; background-color: #fff8f4; }
+.enquiry-hint { font-size: 11px; line-height: 1.7; color: #586967; margin-top: 8px; }
+.enquiry-design { border-block: 1px solid #183b3c12; padding-block: 24px; }
+.enquiry-chosen-preview { display: flex; gap: 14px; align-items: center; background: #eaf0e3; border-radius: 12px; padding: 10px; margin-top: 12px; }
+.enquiry-chosen-preview img { width: 64px; height: 58px; object-fit: cover; border-radius: 8px; }
+.enquiry-chosen-preview > span { display: grid; gap: 6px; font-size: 11px; }
+.enquiry-chosen-preview strong { font-size: 12px; }
+.enquiry-ideas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.enquiry-ideas button { border: 1px solid #183b3c25; border-radius: 999px; padding: 10px 12px; font-size: 11px; line-height: 1.6; text-align: left; cursor: pointer; min-height: 44px; }
+.enquiry-ideas button:hover { background: #eaf0e3; border-color: #183b3c55; }
+.enquiry-field-error { color: #863520; font-size: 12px; line-height: 1.7; margin-top: 8px; }
+.enquiry-delivery-error { border-radius: 12px; padding: 16px; background: #f7e7dc; color: #863520; margin-top: 20px; font-size: 13px; line-height: 1.8; }
+.coffeenet-site .enquiry-submit { width: 100%; margin-top: 28px; font-size: 14px; min-height: 54px; }
+.enquiry-privacy { text-align: center; font-size: 11px; color: #586967; line-height: 1.8; margin-top: 14px; }
+.enquiry-privacy a { text-decoration: underline; text-underline-offset: 3px; }
+.enquiry-success-icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #eaf0e3; color: #183b3c; font-size: 30px; margin-bottom: 28px; }
+.coffeenet-site .enquiry-success h2 { font-size: 36px; }
+.enquiry-email { overflow-wrap: anywhere; }
+.enquiry-next { margin-top: 24px; padding: 20px; background: #eaf0e3; border-radius: 14px; font-size: 13px; line-height: 1.8; }
+.enquiry-next p { margin-top: 8px; color: #586967; }
+@media (max-width: 900px) { .enquiry-layout { grid-template-columns: 1fr; gap: 28px; max-width: 620px; margin-inline: auto; } .enquiry-intro { padding-top: 0; } .enquiry-reassurance { margin-top: 20px; } .enquiry-promises { display: none; } .enquiry-preview-link { margin-top: 20px; } }
+@media (max-width: 640px) { .enquiry-form { padding: 24px 20px; border-radius: 20px; } .coffeenet-site .enquiry-form :is(input, textarea, select) { font-size: 16px; } .enquiry-form-heading { gap: 12px; } .enquiry-time { padding: 7px 10px; } }
+.coffeenet-site { --color-brand-orange-light: #ffcbb1; }
+.coffeenet-site h1, .coffeenet-site h2 { font-family: 'Manrope', sans-serif; font-weight: 700; letter-spacing: -.055em; line-height: 1.13; }
+.coffeenet-site h1 { font-size: clamp(40px, 4.8vw, 66px); }
+.coffeenet-site .section-title { font-size: clamp(32px, 3.4vw, 48px); }
+.coffeenet-site .hero-emphasis { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 500; letter-spacing: -.025em; }
+.coffeenet-site .eyebrow { font-size: 11px; line-height: 1.7; letter-spacing: .15em; }
+.coffeenet-site .home-hero { background: radial-gradient(ellipse at 90% 20%, #e2e9dc 0, transparent 50%), #faf8f2; }
+.coffeenet-site .home-hero h1 { font-size: clamp(46px, 5.1vw, 72px); line-height: 1.08; }
+.coffeenet-site .home-hero h1 em { display: inline; }
+.coffeenet-site .home-hero p.text-lg { font-size: 17px; line-height: 1.85; }
+.coffeenet-site > header { border-color: #183b3c16; box-shadow: 0 4px 24px #183b3c06; }
+.coffeenet-site > header > div:first-child { background: #183b3c; }
+.coffeenet-site > header > div:nth-child(2) { min-height: 94px; }
+.coffeenet-site > header img { width: 64px; height: 64px; }
+.coffeenet-site nav[aria-label="Main navigation"] a { font-size: 13px; }
+.coffeenet-site nav[aria-label="Main navigation"] a[aria-current=page] { background: #e8eddf; color: #183b3c; }
+.coffeenet-site .coffeenet-button, .coffeenet-site .studio-primary, .coffeenet-site .studio-secondary { border-radius: 999px; min-height: 50px; font-size: 13px; padding: 14px 23px; gap: 12px; }
+.coffeenet-site .coffeenet-button-primary, .coffeenet-site .studio-primary { background: #ad482e; border-color: #ad482e; box-shadow: 0 6px 18px #ad482e18; }
+.coffeenet-site .coffeenet-button-primary:hover, .coffeenet-site .studio-primary:hover { background: #863520; }
+.coffeenet-site .coffeenet-button-secondary, .coffeenet-site .studio-secondary { background: transparent; border-color: #183b3c40; }
+.coffeenet-site .coffeenet-button-secondary:hover, .coffeenet-site .studio-secondary:hover { background: #e8eddf; }
+.coffeenet-site a.preview-enquiry { background: #183b3c; border-color: #183b3c; border-radius: 999px; padding: 14px 23px; box-shadow: none; }
+.coffeenet-site a.preview-enquiry:hover { background: #102c2d; }
+.coffeenet-site .hero-reassurance { gap: 24px; }
+.hero-reassurance strong { display: block; font-size: 14px; }
+.hero-reassurance small { display: block; margin-top: 6px; font-size: 11px; font-weight: 400; color: #586967; }
+.hero-showcase { min-width: 0; position: relative; padding: 20px; border: 1px solid #183b3c18; border-radius: 28px; background: #ffffff75; box-shadow: 0 24px 60px #183b3c0a; }
+.showcase-kicker { display: flex; align-items: center; gap: 9px; margin: 0 0 16px; font-size: 11px; color: #586967; }
+.showcase-kicker span { color: #ad482e; font-size: 22px; }
+.coffeenet-site .showcase-slide { border: 0; border-radius: 16px; box-shadow: none; }
+.coffeenet-site .showcase-slide > img { aspect-ratio: 1.15; }
+.coffeenet-site .showcase-caption > h2 { font-size: 38px; }
+.coffeenet-site .showcase-controls { font-size: 11px; }
+.coffeenet-site .showcase-controls button { border-color: #183b3c25; }
+.coffeenet-site .benefit-icon { background: #e8eddf; color: #183b3c; border-radius: 50%; }
+.coffeenet-site .benefit-icon + div h2 { font-size: 18px; letter-spacing: -.035em; line-height: 1.5; }
+.coffeenet-site #website-previews article { border-radius: 20px; border-color: #183b3c15; box-shadow: 0 8px 30px #183b3c05; transition: box-shadow .2s, transform .2s; }
+.coffeenet-site #website-previews article:hover { transform: translateY(-3px); box-shadow: 0 20px 40px #183b3c0c; }
+.coffeenet-site #website-previews h3 { font-family: 'Manrope', sans-serif; font-size: 29px; font-weight: 700; }
+.coffeenet-site .home-secondary { font-size: 13px; text-decoration: underline; text-underline-offset: 5px; }
+.confidence-section { background: #eaf0e3; border-block: 1px solid #183b3c10; }
+.confidence-list { display: grid; gap: 15px; font-size: 14px; line-height: 1.7; }
+.confidence-list li { display: flex; gap: 12px; }
+.confidence-list li > span { color: #ad482e; }
+.confidence-card { position: relative; padding: clamp(28px, 4vw, 48px); border-radius: 24px; background: #183b3c; color: #fff; overflow: hidden; }
+.confidence-symbol { display: block; font-size: 42px; line-height: 1; color: #ffcbb1; margin-bottom: 28px; }
+.confidence-card .eyebrow { color: #ffcbb1; }
+.confidence-card h3 { font-size: clamp(26px, 3vw, 34px); font-weight: 700; line-height: 1.25; margin-top: 14px; max-width: 360px; }
+.confidence-card > p:not(.eyebrow) { color: #e0e9e7; line-height: 1.85; font-size: 14px; margin: 20px 0 26px; }
+.confidence-card small { display: block; margin-top: 15px; color: #c4d5d1; font-size: 11px; }
+.coffeenet-site .home-package { border-radius: 22px; }
+.coffeenet-site .home-package.bg-brand-navy { background: #183b3c; box-shadow: 0 20px 45px #183b3c18; }
+.coffeenet-site .home-final-cta { background: #e9bfa3; color: #183b3c; }
+.coffeenet-site .home-final-cta h2, .coffeenet-site .home-final-cta .eyebrow { color: #183b3c; }
+.coffeenet-site .home-final-cta h2 { font-size: clamp(32px, 3.2vw, 46px); }
+.coffeenet-site :is(a, button):focus-visible { outline: 3px solid #ad482e; outline-offset: 4px; }
+.coffeenet-site .bg-brand-navy :is(a, button):focus-visible, .confidence-card :is(a, button):focus-visible { outline-color: #ffcbb1; }
+@media (max-width: 640px) {
+  .coffeenet-site > header > div:nth-child(2) { min-height: 80px; }
+  .coffeenet-site > header img { width: 54px; height: 54px; }
+  .coffeenet-site .home-hero h1 { font-size: clamp(43px, 11.5vw, 60px); }
+  .hero-showcase { padding: 14px; border-radius: 22px; }
+  .coffeenet-site .showcase-caption { inset-inline: 22px; }
+  .coffeenet-site .showcase-caption > h2 { font-size: 32px; }
+  .coffeenet-site .hero-reassurance { gap: 20px; }
+  .coffeenet-site .hero-reassurance > span:first-child { width: 100%; }
+  .coffeenet-site .confidence-card .coffeenet-button { width: 100%; padding-inline: 16px; }
+}
+
+
+/* Business enquiry intake uses the existing form design and inbox. */
+.business-enquiry-summary { margin-bottom: 24px; padding: 18px; border: 1px solid #183b3c20; border-radius: 14px; background: #eaf0e3; font-size: 13px; line-height: 1.8; overflow-wrap: anywhere; }
+.business-enquiry-summary p { margin-top: 5px; color: #586967; }
+.business-enquiry-page .enquiry-form-heading h2 { scroll-margin-top: 175px; }
+.business-enquiry-page .requirement-options { margin-top: 0; }
+.business-enquiry-page .enquiry-step-actions { position: static; }
+.business-enquiry-page .requirement-options strong { display: block; }
+.business-enquiry-page .requirement-options small { display: block; margin-top: 5px; color: #586967; font-size: 12px; line-height: 1.7; }
+@media (max-width: 767px) { .business-enquiry-page .enquiry-form-heading h2 { scroll-margin-top: 150px; } }

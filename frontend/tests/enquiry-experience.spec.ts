@@ -1,0 +1,56 @@
+import { test, expect } from '@playwright/test'
+import { websiteContacts } from './helpers/enquiry'
+
+test('website enquiry validates, preserves its selected example and retries safely', async ({ page }) => {
+  const payloads: any[] = []
+  await page.route('**/api/quotes', async route => {
+    payloads.push(route.request().postDataJSON())
+    await route.fulfill({ status: payloads.length === 1 ? 503 : 200, json: payloads.length === 1 ? { detail: 'Try again.' } : { ok: true } })
+  })
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/enquiry?design=salon')
+  await page.getByRole('button', { name: 'Next', exact: false }).click()
+  await expect(page.getByLabel('Business name', { exact: true })).toBeFocused()
+  await page.getByLabel('Business name', { exact: true }).fill('New Salon')
+  await page.getByLabel('Business name', { exact: true }).press('Enter')
+  await page.getByLabel('Your name', { exact: true }).fill('Alex Salon')
+  await page.getByRole('button', { name: 'Next', exact: false }).click()
+  await page.getByLabel('Email address', { exact: true }).fill('invalid')
+  await page.getByRole('button', { name: 'Next', exact: false }).click()
+  await expect(page.getByLabel('Email address', { exact: true })).toBeFocused()
+  await page.getByLabel('Email address', { exact: true }).fill('salon@example.test')
+  await page.getByRole('button', { name: 'Next', exact: false }).click()
+  await page.getByRole('button', { name: 'Next', exact: false }).click()
+  await expect(page.getByLabel('Website design preference', { exact: true })).toHaveValue('salon')
+  await page.getByRole('button', { name: 'Back', exact: false }).click()
+  await expect(page.getByLabel('Telephone number', { exact: false })).toHaveValue('')
+  await page.getByRole('button', { name: 'Next', exact: false }).click()
+  await page.getByRole('button', { name: 'Next', exact: false }).click()
+  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Next', exact: false }).click()
+  await page.getByRole('button', { name: '+ My website needs a refresh.', exact: true }).click()
+  expect(payloads).toHaveLength(0)
+  await page.getByRole('button', { name: 'Send enquiry & see my estimate', exact: false }).click()
+  await expect(page.getByRole('alert')).toContainText('Your details are still here')
+  await page.getByRole('button', { name: 'Send enquiry & see my estimate', exact: false }).click()
+  await expect(page.getByRole('heading', { name: 'Your enquiry is in.' })).toBeFocused()
+  expect(payloads[1].business.name).toBe('New Salon')
+  expect(payloads[1].designId).toBe('salon-v1')
+  expect(payloads[1].requestId).toBe(payloads[0].requestId)
+  expect(payloads[1].message).toContain('My website needs a refresh.')
+})
+
+test('retained website forms fit narrow screens and accept an optional empty message', async ({ page }) => {
+  await page.route('**/api/quotes', route => route.fulfill({ json: { ok: true } }))
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 1000 })
+    await page.goto('/enquiry?design=construction')
+    await websiteContacts(page)
+    await expect(page.getByRole('link', { name: 'Your chosen inspiration', exact: false })).toHaveAttribute('href', '/preview/construction')
+    await page.getByRole('button', { name: 'Next', exact: false }).click()
+    for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Next', exact: false }).click()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    await page.getByRole('button', { name: 'Send enquiry & see my estimate', exact: false }).click()
+    await expect(page.getByRole('heading', { name: 'Your enquiry is in.' })).toBeVisible()
+    await expect(page.locator('.enquiry-estimate')).toBeVisible()
+  }
+})

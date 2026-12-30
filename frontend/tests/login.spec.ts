@@ -1,0 +1,57 @@
+import { test, expect } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
+
+test('password login, session restoration, protected changes and sign-out', async ({ page }) => {
+  await page.goto('/quote-inbox')
+  const password = (await readFile('../.local/e2e-admin-key.txt', 'utf8')).trim()
+  await expect(page.getByLabel('Username', { exact: true })).toHaveValue('hit')
+  await page.getByLabel('Password', { exact: true }).fill('incorrect-password')
+  await page.getByRole('button', { name: 'Open inbox' }).click()
+  await expect(page.getByRole('alert')).toContainText('wasn’t accepted')
+  expect((await page.request.get('/api/admin/quotes')).status()).toBe(401)
+  await page.getByLabel('Password', { exact: true }).fill(password)
+  await page.getByRole('button', { name: 'Open inbox' }).click()
+  await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible()
+  const cookies = await page.context().cookies()
+  const session = cookies.find(cookie => cookie.name === 'Coffeenet.Owner')!
+  expect(session.httpOnly).toBe(true)
+  expect(session.sameSite).toBe('Strict')
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible()
+  expect((await page.request.post('/api/auth/logout')).status()).toBe(400)
+  await page.getByRole('button', { name: 'Sign out' }).click()
+  await expect(page.getByLabel('Password', { exact: true })).toHaveValue('')
+  expect((await page.request.get('/api/admin/quotes')).status()).toBe(401)
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Open inbox' })).toBeVisible()
+})
+
+test('owner can change password, old password fails, and new password works', async ({ page }) => {
+  const original = (await readFile('../.local/e2e-admin-key.txt', 'utf8')).trim()
+  const replacement = 'NewPass8'
+  await page.goto('/quote-inbox')
+  await page.getByLabel('Password', { exact: true }).fill(original)
+  await page.getByRole('button', { name: 'Open inbox' }).click()
+  await page.getByRole('button', { name: 'Change password', exact: true }).click()
+  await page.getByLabel('Current password', { exact: true }).fill('wrong-current-password')
+  await page.getByLabel('New password', { exact: true }).fill(replacement)
+  await page.getByLabel('Confirm new password', { exact: true }).fill(replacement)
+  await page.getByRole('button', { name: 'Save new password' }).click()
+  await expect(page.getByRole('alert')).toContainText('current password')
+  await page.getByLabel('Current password', { exact: true }).fill(original)
+  await page.getByRole('button', { name: 'Save new password' }).click()
+  await expect(page.getByRole('status')).toContainText('Your password has been changed')
+  await page.getByLabel('Password', { exact: true }).fill(original)
+  await page.getByRole('button', { name: 'Open inbox' }).click()
+  await expect(page.getByRole('alert')).toContainText('wasn’t accepted')
+  await page.getByLabel('Password', { exact: true }).fill(replacement)
+  await page.getByRole('button', { name: 'Open inbox' }).click()
+  await page.getByRole('button', { name: 'Change password', exact: true }).click()
+  await page.getByLabel('Current password', { exact: true }).fill(replacement)
+  await page.getByLabel('New password', { exact: true }).fill(original)
+  await page.getByLabel('Confirm new password', { exact: true }).fill(original)
+  await page.getByRole('button', { name: 'Save new password' }).click()
+  await expect(page.getByRole('status')).toContainText('Your password has been changed')
+})
+
+

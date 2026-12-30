@@ -1,0 +1,14 @@
+Form & Field construction website demonstration
+
+Photographs sourced from Unsplash, downloaded 29 September 2026.
+Licence: https://unsplash.com/license
+
+exterior.jpg: https://images.unsplash.com/photo-1600585154340-be6161a56a0c
+interior.jpg: https://images.unsplash.com/photo-1600210492486-724fe5c67fb0
+kitchen.jpg: https://images.unsplash.com/photo-1600607687920-4e2a09cf159d
+planning.jpg: https://images.unsplash.com/photo-1503387762-592deb58ef4e
+
+These are real stock photographs used as architectural inspiration, not claims
+of completed work by Coffeenet or the fictional Form & Field building company.
+Project names and briefs are illustrative. A customer's final website should
+use their own project photographs and accurate project descriptions.

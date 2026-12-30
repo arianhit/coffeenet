@@ -1,0 +1,43 @@
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/salon/font-0-2c53bd05b7.woff2) format('woff2'), url(/fonts/salon/font-0.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/salon/font-1-06cd0f7a3b.woff2) format('woff2'), url(/fonts/salon/font-1.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/salon/font-2-ad81550f4a.woff2) format('woff2'), url(/fonts/salon/font-2.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/salon/font-3-d4b769b798.woff2) format('woff2'), url(/fonts/salon/font-3.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/salon/font-4-b16d879388.woff2) format('woff2'), url(/fonts/salon/font-4.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/salon/font-5-f78f393da4.woff2) format('woff2'), url(/fonts/salon/font-5.ttf) format('truetype');
+}
+

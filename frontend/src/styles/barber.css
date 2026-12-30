@@ -1,0 +1,96 @@
+.barber-site { --barber-ink: #252923; --barber-paper: #f4f0e5; --barber-gold: #e7b760; background: var(--barber-paper); color: var(--barber-ink); font-family: Arial, Helvetica, sans-serif; }
+.barber-wrap { width: min(1280px, calc(100% - 100px)); margin-inline: auto; }
+.barber-site h1, .barber-site h2 { font-family: Georgia, serif; font-weight: 400; line-height: 1.02; letter-spacing: -3px; }
+.barber-site h1 { font-size: clamp(56px, 6.5vw, 96px); }
+.barber-site h2 { font-size: clamp(38px, 4vw, 58px); }
+.barber-site h1 em, .barber-site h2 em { color: #755124; }
+.barber-site :focus-visible { outline: 3px solid #a76519; outline-offset: 5px; }
+.barber-site main:focus { outline: none; }
+.barber-skip { position: fixed; top: 10px; left: 15px; z-index: 100; padding: 15px; background: white; clip-path: inset(100%); }
+.barber-skip:focus-visible { clip-path: none; }
+.barber-demo-bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 10px 28px; background: #e5e1d4; font-size: 11px; }
+.barber-demo-bar > span { color: #5b6154; }
+.barber-header { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding-block: 23px; }
+.barber-logo { font: bold 27px/.9 Georgia, serif; letter-spacing: -1px; display: block; }
+.barber-logo small { display: block; font: 8px Arial, sans-serif; letter-spacing: 3px; margin-bottom: 7px; }
+.barber-logo > span { display: block; font: 8px Arial, sans-serif; letter-spacing: 3.5px; margin-top: 9px; }
+.barber-header nav { display: flex; gap: 35px; font-size: 12px; }
+.barber-header nav a { padding-block: 10px; border-bottom: 1px solid transparent; }
+.barber-header nav a.active { border-color: #755124; }
+.barber-button { display: inline-flex; align-items: center; justify-content: space-between; gap: 35px; background: #252923; color: #fffaf0; padding: 17px 24px; font-size: 12px; font-weight: 600; min-height: 50px; cursor: pointer; }
+.barber-button:hover { background: #4a503f; }
+.barber-text-link { display: inline-block; font-size: 12px; font-weight: 600; border-bottom: 1px solid currentColor; padding-bottom: 6px; cursor: pointer; }
+.barber-eyebrow { font-size: 9px; font-weight: 600; letter-spacing: 2px; line-height: 1.8; }
+.barber-hero { display: grid; grid-template-columns: 1fr 1fr; }
+.barber-hero-copy { padding: 80px 5vw 32px max(50px, calc((100vw - 1280px) / 2)); background: #e5dbc5; }
+.barber-hero h1 { margin: 27px 0; font-size: clamp(60px, 7vw, 104px); }
+.barber-hero-copy > p:not(.barber-eyebrow) { font-size: 15px; line-height: 1.9; margin-bottom: 30px; }
+.barber-hero-copy > .barber-text-link { display: block; width: fit-content; margin-top: 22px; }
+.barber-hero-footer { margin-top: 65px; border-top: 1px solid #25292330; padding-top: 23px; display: flex; justify-content: space-between; gap: 15px; font-size: 8px; letter-spacing: 1.5px; }
+.barber-hero-photo { position: relative; min-height: 660px; background: #252923; overflow: hidden; }
+.barber-hero-photo > img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.barber-hero-photo > div { position: absolute; left: 25px; bottom: 25px; color: white; font: italic 26px Georgia, serif; text-shadow: 0 2px 10px #000; }
+.barber-seal { position: absolute; right: 25px; top: 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 125px; height: 125px; border-radius: 50%; background: #e7b760; color: #252923; transform: rotate(10deg); font-size: 9px; letter-spacing: 1px; border: 1px dashed #25292380; outline: 6px solid #e7b760; }
+.barber-seal b { font: 42px Georgia, serif; letter-spacing: -1px; }
+.barber-seal small { font-size: 8px; }
+.barber-marquee { display: flex; align-items: center; justify-content: space-evenly; gap: 18px; padding: 25px; background: #252923; color: #e7b760; font-size: 10px; letter-spacing: 1.5px; }
+.barber-marquee i { font-size: 17px; }
+.barber-services { display: grid; grid-template-columns: .85fr 1.3fr; gap: 11%; padding-block: 90px; }
+.barber-services h2 { margin: 25px 0; }
+.barber-services > div > p:not(.barber-eyebrow) { font-size: 14px; line-height: 1.9; color: #666b5f; margin-bottom: 25px; max-width: 320px; }
+.barber-service-list > a { display: flex; gap: 20px; align-items: start; border-top: 1px solid #bfc3b3; padding: 28px 0; }
+.barber-service-index { font-size: 9px; color: #7a816e; padding-top: 7px; }
+.barber-service-list > a > div { flex: 1; }
+.barber-service-list h3 { font: 28px Georgia, serif; }
+.barber-service-list p { font-size: 12px; line-height: 1.9; color: #666b5f; margin: 10px 0; max-width: 360px; }
+.barber-service-list small { font-size: 10px; color: #755124; }
+.barber-service-list strong { font: 23px Georgia, serif; }
+.barber-service-list strong > span { display: block; text-align: right; font-size: 20px; margin-top: 20px; }
+.barber-story { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; align-items: center; padding-bottom: 90px; }
+.barber-story > img { width: 100%; height: 510px; object-fit: cover; }
+.barber-story h2 { margin: 24px 0; }
+.barber-story p:not(.barber-eyebrow) { margin-bottom: 22px; font-size: 14px; line-height: 1.9; color: #666b5f; }
+.barber-work { padding-bottom: 80px; }
+.barber-section-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 30px; }
+.barber-section-heading h2 { margin-top: 20px; }
+.barber-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+.barber-gallery img { width: 100%; height: 370px; object-fit: cover; }
+.barber-gallery figcaption { font: italic 23px Georgia, serif; margin-top: 18px; }
+.barber-note { font-size: 11px !important; line-height: 1.9 !important; color: #686e5f; margin-top: 20px; }
+.barber-book-cta { padding: 50px; background: #e7b760; margin-bottom: 65px; }
+.barber-book-cta > div { display: flex; justify-content: space-between; align-items: center; gap: 30px; margin-top: 20px; }
+.barber-book-cta h2 em { color: #252923; }
+.barber-book-cta > p:last-child { font-size: 11px; margin-top: 25px; }
+.barber-footer { background: #252923; color: #f4f0e5; padding: 50px 0; }
+.barber-footer > div { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 30px; }
+.barber-footer p { font-size: 11px; color: #c1c6b5; line-height: 1.9; margin-top: 22px; }
+.barber-footer nav { display: flex; flex-direction: column; align-items: start; gap: 20px; font-size: 12px; }
+.barber-footer > div > div:last-child > a:last-child { display: inline-block; margin-top: 15px; text-decoration: underline; font-size: 10px; }
+.barber-services-page, .barber-gallery-page, .barber-booking { padding-block: 55px 80px; }
+.barber-services-page > h1, .barber-gallery-page > h1, .barber-booking h1 { margin: 25px 0; }
+.barber-services-page > p:not(.barber-eyebrow) { font-size: 14px; color: #686e5f; }
+.barber-services-page > .barber-service-list { margin-block: 45px; }
+.barber-services-page .barber-book-cta, .barber-gallery-page .barber-book-cta { width: 100%; margin-top: 60px; margin-bottom: 0; }
+.barber-gallery-page .barber-gallery { margin-top: 45px; }
+.barber-booking-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 8%; margin-top: 40px; align-items: start; }
+.barber-booking form > label, .barber-booking legend { display: block; font-size: 13px; font-weight: 600; }
+.barber-booking label > span { font-weight: 400; }
+.barber-booking select, .barber-booking input:not([type=radio]):not([type=checkbox]) { display: block; width: 100%; padding: 15px; border: 1px solid #b9bfae; background: #fffdf6; font-size: 16px; margin: 12px 0 25px; border-radius: 3px; }
+.barber-days, .barber-slots { display: flex; gap: 9px; flex-wrap: wrap; margin: 14px 0 28px; }
+.barber-days label, .barber-slots label { display: flex; align-items: center; gap: 8px; border: 1px solid #b9bfae; padding: 12px; font-size: 12px; cursor: pointer; }
+.barber-days label.selected, .barber-slots label.selected { background: #e7b760; border-color: #755124; }
+.barber-booking input[type=radio], .barber-booking input[type=checkbox] { accent-color: #252923; width: 16px; height: 16px; flex-shrink: 0; }
+.barber-booking .barber-checkbox { display: flex; align-items: start; gap: 12px; line-height: 1.8; font-size: 12px; margin: 25px 0; }
+.barber-checkbox input { margin-top: 3px; }
+.barber-booking form > button { width: 100%; }
+.barber-booking-summary { background: #e5dbc5; padding: 30px; }
+.barber-booking-summary h2 { font-size: 36px; margin: 25px 0; }
+.barber-booking-summary > p:not(.barber-eyebrow) { font-size: 13px; line-height: 1.9; }
+.barber-booking-summary dl { margin-top: 25px; }
+.barber-booking-summary dl > div { display: flex; gap: 20px; justify-content: space-between; padding: 17px 0; border-bottom: 1px solid #25292325; font-size: 12px; }
+.barber-booking-summary dd { text-align: right; }
+.barber-confirmation { text-align: center; padding-block: 70px 90px; }
+.barber-confirmation h1 { margin: 25px 0; }
+.barber-confirmation > p { font-size: 14px; line-height: 1.9; margin-bottom: 20px; }
+.barber-confirmation > button { display: block; margin: 25px auto 0; }
+@media(max-width:800px) { .barber-wrap { width: calc(100% - 40px); } .barber-header { flex-wrap: wrap; gap: 20px; } .barber-header nav { order: 3; width: 100%; justify-content: center; } .barber-header > .barber-button { padding: 14px 16px; font-size: 11px; } .barber-hero { grid-template-columns: 1fr; } .barber-hero-copy { padding: 45px 25px 28px; } .barber-hero h1 { font-size: 70px; } .barber-hero-footer { margin-top: 40px; } .barber-hero-photo { min-height: 430px; } .barber-marquee { flex-wrap: wrap; font-size: 8px; padding: 20px; } .barber-marquee i { display: none; } .barber-services, .barber-story, .barber-booking-grid { grid-template-columns: 1fr; gap: 35px; } .barber-services { padding-block: 55px; } .barber-services h2 br:nth-child(2) { display: none; } .barber-story { padding-bottom: 55px; } .barber-story > img { height: 350px; } .barber-gallery { grid-template-columns: 1fr; gap: 32px; } .barber-gallery img { height: 380px; } .barber-section-heading { align-items: start; flex-direction: column; gap: 20px; } .barber-book-cta { padding: 30px 24px; margin-bottom: 40px; } .barber-book-cta > div { flex-direction: column; align-items: start; } .barber-book-cta h2 { font-size: 41px; letter-spacing: -2px; } .barber-footer > div { grid-template-columns: 1fr 1fr; } .barber-footer > div > div:last-child { grid-column: 1 / -1; } .barber-booking, .barber-services-page, .barber-gallery-page { padding-block: 40px 55px; } .barber-site h1 { font-size: 60px; } .barber-demo-bar { padding: 10px 14px; font-size: 10px; } .barber-demo-bar > span { display: none; } .barber-service-list h3 { font-size: 25px; } .barber-service-list > a { gap: 13px; } }

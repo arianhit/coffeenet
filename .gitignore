@@ -1,0 +1,17 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+*.log
+.DS_Store
+/.local/
+**/bin/
+**/obj/
+**/App_Data/
+**/appsettings.Local.json
+test-results/
+output/

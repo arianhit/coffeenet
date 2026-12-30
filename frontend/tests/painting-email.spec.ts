@@ -1,0 +1,36 @@
+import { test, expect } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
+
+test('owner can configure quote email alerts without revealing the saved credential', async ({ page }) => {
+  await page.goto('/painting/admin')
+  await page.getByLabel('Username', { exact: true }).fill('hit')
+  await page.getByLabel('Password', { exact: true }).fill((await readFile('../.local/e2e-admin-key.txt', 'utf8')).trim())
+  await page.getByRole('button', { name: 'Sign in to your workspace' }).click()
+  await expect(page.getByRole('heading', { name: 'Your calendar', exact: true })).toBeVisible()
+  await page.goto('/painting/admin/settings')
+  const panel=page.locator('#admin-quote-email-settings')
+  await expect(panel.getByRole('heading', { name: 'Quote email alerts', exact: true })).toBeVisible()
+  await expect(panel).toContainText('coffenetad@gmail.com')
+  await expect(panel).toContainText('mtavana24@gmail.com')
+  await expect(panel.getByRole('button', { name: 'Send test email', exact: true })).toBeDisabled()
+  // Keep isolated browser tests paused: SMTP delivery itself is covered by the loopback relay test.
+  await panel.getByRole('checkbox', { name: 'Send email for every new quote request', exact: true }).uncheck()
+  await panel.getByLabel('Gmail app password', { exact: true }).fill('isolated-test-password')
+  const saved=page.waitForResponse(r=>r.url().endsWith('/api/painting/admin/email-notifications')&&r.request().method()==='PATCH')
+  await panel.getByRole('button', { name: 'Save email settings', exact: true }).click()
+  const response=await saved
+  expect(response.ok()).toBeTruthy()
+  expect(await response.text()).not.toContain('isolated-test-password')
+  await expect(panel.getByLabel('Gmail app password', { exact: true })).toHaveValue('')
+  await expect(panel.getByLabel('Gmail app password', { exact: true })).toHaveAttribute('placeholder','Leave blank to keep the saved password')
+  await page.reload()
+  await expect(panel).toContainText('Paused')
+  await expect(panel.getByLabel('Gmail app password', { exact: true })).toHaveValue('')
+  const exportData=await (await page.request.get('/api/painting/admin/export')).text()
+  expect(exportData).not.toContain('isolated-test-password')
+  expect(exportData).not.toContain('ProtectedPassword')
+  await page.setViewportSize({ width: 390, height: 844 })
+  await panel.scrollIntoViewIfNeeded()
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy()
+  await page.screenshot({ path: '../test-results/painting-email-settings-mobile.png' })
+})

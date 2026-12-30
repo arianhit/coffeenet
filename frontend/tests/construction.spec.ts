@@ -1,0 +1,71 @@
+import { websiteContacts } from './helpers/enquiry'
+import { test, expect } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
+
+test('one business question opens a complete construction site with working pages and quote delivery', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.goto('/website-studio')
+  await expect(page.locator('form input')).toHaveCount(0)
+  await page.getByLabel('What type of business do you have?').selectOption('construction')
+  await page.getByRole('button', { name: 'Explore my website preview' }).click()
+  await expect(page).toHaveURL(/\/preview\/construction$/)
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Built around')
+  await page.locator('.contract-hero-image').evaluate(async (image: HTMLImageElement) => { if (!image.complete) await new Promise(resolve => image.addEventListener('load', resolve)); })
+  expect(await page.locator('.contract-hero-image').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(1000)
+  for (const image of await page.locator('img').all()) {
+    await image.scrollIntoViewIfNeeded()
+    await expect.poll(() => image.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
+  }
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+  await page.screenshot({ path: '../test-results/construction-desktop.png', fullPage: true })
+  await page.getByRole('link', { name: 'Explore our projects', exact: false }).click()
+  await page.getByRole('button', { name: 'Extensions', exact: true }).click()
+  await expect(page.locator('.contract-project')).toHaveCount(1)
+  await page.locator('.contract-project').click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Inside / Outside')
+  await page.reload()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Inside / Outside')
+  await page.getByRole('navigation', { name: 'Construction website', exact: true }).getByRole('link', { name: 'Services', exact: true }).click()
+  await expect(page.locator('.contract-service-detail')).toHaveCount(3)
+  await page.getByRole('navigation', { name: 'Construction website', exact: true }).getByRole('link', { name: 'Our approach' }).click()
+  await expect(page.getByText('Form & Field is a fictional company', { exact: false })).toBeVisible()
+  await page.getByRole('link', { name: 'Get a free quote', exact: false }).click()
+ await websiteContacts(page, 'Example Construction Ltd', 'construction-test@example.test')
+ await expect(page.getByLabel('Website design preference', { exact: true })).toHaveValue('construction')
+ for (let i = 0; i < 5; i++) await page.getByRole('button', { name: 'Next', exact: false }).click()
+ await page.getByRole('button', { name: 'Send enquiry & see my estimate', exact: false }).click()
+ await expect(page.getByRole('heading', { name: 'Your enquiry is in.' })).toBeVisible()
+  await page.goto('/quote-inbox')
+  const key = process.env.TEST_ADMIN_KEY || (await readFile('../.local/e2e-admin-key.txt', 'utf8')).trim()
+  await page.getByLabel('Password').fill(key)
+  await page.getByRole('button', { name: 'Open inbox' }).click()
+  const quote = page.getByRole('article').filter({ hasText: 'construction-test@example.test' })
+  await quote.getByText('View business details & chosen design').click()
+  await expect(quote.getByRole('link', { name: 'Open their chosen website' })).toHaveAttribute('href', '/preview/construction')
+  await expect(quote.getByRole('button', { name: 'Download business brochure' })).toBeHidden()
+  expect(errors).toEqual([])
+})
+
+test('mobile navigation, keyboard close, images and layout', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/preview/construction')
+  await page.getByRole('button', { name: 'Menu +' }).click()
+  const navigation = page.getByRole('navigation', { name: 'Construction website', exact: true })
+  await navigation.getByRole('link', { name: 'Projects', exact: true }).focus()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('button', { name: 'Menu +' })).toBeFocused()
+  await expect(navigation).toBeHidden()
+  await page.getByRole('button', { name: 'Menu +' }).click()
+  await navigation.getByRole('link', { name: 'Services', exact: true }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('The space you need.')
+  await expect(navigation).toBeHidden()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await page.goto('/preview/construction')
+  await page.screenshot({ path: '../test-results/construction-mobile.png', fullPage: true })
+  await page.screenshot({ path: '../test-results/construction-mobile-hero.png' })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+})
+
+
+

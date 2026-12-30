@@ -1,0 +1,71 @@
+import LanguageSwitch from '../components/layout/LanguageSwitch'
+import { useLanguage } from '../i18n/LanguageProvider'
+import CallLink from '../components/ui/CallLink'
+import { useEffect, useRef, useState } from 'react'
+import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router'
+import { base, photos, projects, services } from '../features/construction/content'
+import ConstructionQuote from '../features/construction/ConstructionQuote'
+import '../styles/construction.css'
+
+function ProjectCards({ limit }: { limit?: number }) {
+  const { t } = useLanguage();
+  const [filter, setFilter] = useState('All projects')
+  const shown = projects.filter(project => filter === 'All projects' || project.category === filter).slice(0, limit)
+  return <>{!limit && <div className="contract-filters" role="group" aria-label={t("Filter projects")}>{['All projects', 'New builds', 'Renovations', 'Extensions'].map(item => <button key={item} aria-pressed={filter === item} onClick={() => setFilter(item)}>{t(item)}</button>)}</div>}<div className="contract-project-grid">{shown.map((project, index) => <Link to={`${base}/projects/${project.slug}`} key={project.slug} className="contract-project"><div className="contract-project-image"><img loading="lazy" src={project.image} alt={t(project.alt)} /><span aria-hidden="true">↗</span></div><div className="contract-project-caption"><div><p>{t(project.category)} <span> / </span>{t(" Example project")}</p><h3>{t(project.name)}</h3></div><span>0{index + 1}</span></div></Link>)}</div></>
+}
+
+function Invitation() {
+  const { t } = useLanguage();
+  return <section className="contract-invitation contract-wrap"><p className="contract-kicker">{t("GOOD THINGS START WITH A CONVERSATION")}</p><div><h2>{t("Your next chapter.")}<br /><em>{t("Built together.")}</em></h2><Link className="contract-button" to={`${base}/contact`}>{t("Make this website mine ")}<span aria-hidden="true">↗</span></Link></div><p>{t("Like what you see? Coffeenet can make this design your own.")}</p></section>
+}
+
+function Home() {
+  const { t } = useLanguage();
+  return <>
+    <section className="contract-hero"><img className="contract-hero-image" src={photos.exterior} alt={t("Contemporary timber home, warmly lit at dusk, opening onto a garden")} fetchPriority="high" /><div className="contract-hero-shade" /><div className="contract-hero-content contract-wrap"><p className="contract-kicker">{t("THOUGHTFUL BUILDING. EXCEPTIONAL HOMES.")}</p><h1>{t("Built around")}<br />{t("the way")}<br /><em>{t("you live.")}</em></h1><p>{t("New homes. Considered renovations.")}<br />{t("More room for the life you want.")}</p><Link to={`${base}/projects`} className="contract-button">{t("Explore our projects ")}<span aria-hidden="true">↗</span></Link></div><div className="contract-hero-foot contract-wrap"><span>{t("FORM & FIELD — BUILDING WITH PURPOSE")}</span><Link to={`${base}/projects/woodland-house`}>{t("Discover the Woodland House ")}<span aria-hidden="true">↗</span></Link></div></section>
+    <div className="contract-discipline"><span>{t("NEW BUILDS")}</span><i /><span>{t("EXTENSIONS")}</span><i /><span>{t("RENOVATIONS")}</span><i /><span>{t("THE FINISHING DETAILS")}</span></div>
+    <section className="contract-intro contract-wrap"><p className="contract-kicker">{t("A HOME IS NEVER JUST A BUILDING")}</p><div><h2>{t("It’s your everyday.")}<br />{t("Let’s make it ")}<em>{t("extraordinary.")}</em></h2><div className="contract-intro-bottom"><p>{t("The kitchen everyone ends up in. A quiet corner with the morning light. Space for a growing family. We believe good building starts with understanding what home means to you.")}</p><Link className="contract-text-link" to={`${base}/about`}>{t("Get to know us ")}<span aria-hidden="true">↗</span></Link></div></div></section>
+    <section className="contract-work contract-wrap"><div className="contract-section-heading"><div><p className="contract-kicker">{t("SPACES WITH SOMETHING TO SAY")}</p><h2>{t("A closer look.")}</h2></div><Link className="contract-text-link" to={`${base}/projects`}>{t("View all projects ↗")}</Link></div><ProjectCards limit={3} /><p className="contract-sample-note">{t("A sample portfolio with real architectural photography. Project names and briefs illustrate how your own work could be presented.")}</p></section>
+    <section className="contract-services-band"><div className="contract-wrap"><div className="contract-section-heading"><div><p className="contract-kicker">{t("FROM FIRST IDEAS TO FINAL DETAILS")}</p><h2>{t("Room for possibility.")}</h2></div><p>{t("One home. Many ways to make it better.")}</p></div><div className="contract-service-grid">{services.map((service, index) => <Link to={`${base}/services#service-${index}`} key={service.title}><span className="contract-service-number">0{index + 1}</span><h3>{t(service.title)}</h3><p>{t(service.text)}</p><span className="contract-service-arrow" aria-hidden="true">↗</span></Link>)}</div></div></section>
+    <section className="contract-approach contract-wrap"><div className="contract-approach-photo"><img src={photos.planning} alt={t("An architect drawing a house plan by hand")} loading="lazy" /><span>{t("GOOD WORK STARTS LONG BEFORE THE FIRST BRICK.")}</span></div><div><p className="contract-kicker">{t("A CLEAR PATH FROM HERE TO HOME")}</p><h2>{t("Good people.")}<br />{t("Proper planning.")}<br /><em>{t("A better build.")}</em></h2><p>{t("Building work is a big decision. The process should make you feel informed, involved, and confident about what comes next.")}</p><ol>{[['First, we listen.', 'Your ideas, your priorities, and what you need from your space.'], ['Then, we make a plan.', 'A clear brief, an agreed scope, and a practical way forward.'], ['Finally, the details.', 'Careful coordination, considered finishes, and a home ready for its next chapter.']].map(([title, copy], index) => <li key={title}><span>0{index + 1}</span><div><h3>{t(title)}</h3><p>{t(copy)}</p></div></li>)}</ol></div></section>
+    <Invitation />
+  </>
+}
+
+function Projects() {
+  const { t } = useLanguage(); return <><section className="contract-page-intro contract-wrap"><p className="contract-kicker">{t("THE PORTFOLIO")}</p><h1>{t("Made for living.")}<br /><em>{t("Built to be seen.")}</em></h1><p>{t("Explore example homes and spaces. Open a project to see how your work could tell its own story.")}</p></section><section className="contract-wrap contract-projects-page"><ProjectCards /><p className="contract-sample-note">{t("Illustrative portfolio. These photographs and example briefs are not completed projects by Form & Field or Coffeenet.")}</p></section><Invitation /></> }
+
+function Project() {
+  const { t } = useLanguage();
+  const { slug } = useParams()
+  const project = projects.find(project => project.slug === slug)
+  if (!project) return <section className="contract-page-intro contract-wrap"><h1>{t("Project not found.")}</h1><Link to={`${base}/projects`} className="contract-text-link">{t("Back to projects ↗")}</Link></section>
+  return <><section className="contract-page-intro contract-wrap"><Link to={`${base}/projects`} className="contract-text-link">{t("← All projects")}</Link><p className="contract-kicker">{t(project.category)}{t(" / EXAMPLE PROJECT")}</p><h1>{t(project.name)}</h1><p>{t(project.subtitle)}</p></section><div className="contract-case-image contract-wrap"><img src={project.image} alt={t(project.alt)} /></div><section className="contract-case-story contract-wrap"><div><p className="contract-kicker">{t("THE IDEA")}</p><h2>{t("A little more")}<br /><em>{t("than a space.")}</em></h2></div><div><p>{t(project.brief)}</p><p>{t(project.detail)}</p><ul>{project.features.map(feature => <li key={feature}>{t(feature)}</li>)}</ul><p className="contract-sample-note">{t("Example brief and stock photography for this website demonstration. Replace with your own project story, photographs and outcomes.")}</p></div></section><section className="contract-wrap contract-work"><div className="contract-section-heading"><h2>{t("Keep exploring.")}</h2></div><ProjectCards limit={3} /></section><Invitation /></>
+}
+
+function Services() {
+  const { t } = useLanguage(); return <><section className="contract-page-intro contract-wrap"><p className="contract-kicker">{t("WHAT WE DO")}</p><h1>{t("The space you need.")}<br /><em>{t("The care it deserves.")}</em></h1><p>{t("A new beginning, a little more room, or a complete rethink. Find the right starting point for your home.")}</p></section><section className="contract-wrap">{services.map((service, index) => <article className="contract-service-detail" id={`service-${index}`} key={service.title}><img src={service.image} alt={t(`Architectural inspiration for ${service.title.toLowerCase()}`)} loading="lazy" /><div><p className="contract-kicker">0{index + 1} / {t(service.title)}</p><h2>{t(service.text)}</h2><p>{t(service.detail)}</p><ul>{service.items.map(item => <li key={item}>{t(item)}</li>)}</ul><Link className="contract-text-link" to={`${base}/projects`}>{t("Explore the portfolio ↗")}</Link></div></article>)}</section><Invitation /></> }
+
+function About() {
+  const { t } = useLanguage(); return <><section className="contract-page-intro contract-wrap"><p className="contract-kicker">{t("THE WAY WE BUILD")}</p><h1>{t("Considered from")}<br /><em>{t("the ground up.")}</em></h1><p>{t("A straightforward approach to building, with people and their homes at the centre.")}</p></section><section className="contract-about contract-wrap"><img src={photos.planning} alt={t("Careful planning with a hand-drawn architectural plan")} /><div><h2>{t("It starts with")}<br />{t("a good conversation.")}</h2><p>{t("Before materials, drawings and schedules, there’s a reason you want to build. More space. A different way of living. A home that finally feels like yours.")}</p><p>{t("That’s where the conversation starts. With listening, asking the right questions, and turning an idea into a practical plan.")}</p><p className="contract-sample-note">{t("Form & Field is a fictional company created to showcase this website design. This is where your real team, story and approach would live.")}</p></div></section><section className="contract-values contract-wrap">{[['Clarity from the start', 'A shared understanding of the brief, the scope and the next step.'], ['Care in the details', 'Thought given to the materials and finishes you live with every day.'], ['A joined-up approach', 'Keeping conversations, decisions and the work moving together.']].map(([title, copy]) => <div key={title}><h3>{t(title)}</h3><p>{t(copy)}</p></div>)}</section><Invitation /></> }
+
+export default function ConstructionDemoPage() {
+  const { t } = useLanguage();
+  const [menu, setMenu] = useState(false)
+  const location = useLocation()
+  const menuButton = useRef<HTMLButtonElement>(null)
+  const main = useRef<HTMLElement>(null)
+  const originalTitle = useRef(document.title)
+  useEffect(() => {
+    setMenu(false)
+    document.title = 'Form & Field — Construction website preview | Coffeenet'
+    if (location.hash) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView())
+    else { window.scrollTo({ top: 0, behavior: 'instant' }); main.current?.focus({ preventScroll: true }) }
+  }, [location.pathname, location.hash])
+  useEffect(() => () => { document.title = originalTitle.current }, [])
+  const navigation = [['Home', ''], ['Projects', '/projects'], ['Services', '/services'], ['Our approach', '/about']]
+  return <div className="contract-site"><a className="contract-skip" href="#contract-main">{t("Skip to content")}</a><div className="contract-demo-bar"><Link to="/#industries">{t("← Back to Coffeenet")}</Link><span>{t("Construction website preview ")}<i>·</i>{t(" Fictional company & example projects")}</span><div className="demo-contact-actions"><LanguageSwitch /><Link className="preview-enquiry" to="/enquiry?design=construction">{t("Get a free quote ")}<span aria-hidden="true">↗</span></Link><CallLink /></div></div><header className="contract-header contract-wrap"><Link to={base} className="contract-logo" aria-label={t("Form and Field home")}><span className="contract-logo-icon" aria-hidden="true">{t("F")}<span>{t("F")}</span></span><span>{t("FORM ")}<i>&</i>{t(" FIELD")}<small>{t("BUILDING CO.")}</small></span></Link><button ref={menuButton} className="contract-menu-button" aria-expanded={menu} aria-controls="contract-nav" onClick={() => setMenu(!menu)}>{t(menu ? 'Close −' : 'Menu +')}</button><nav id="contract-nav" aria-label={t("Construction website")} className={menu ? 'is-open' : ''} onKeyDown={event => { if (event.key === 'Escape') { setMenu(false); menuButton.current?.focus() } }}>{navigation.map(([label, path]) => <NavLink key={path} end={!path} to={`${base}${path}`} onClick={() => setMenu(false)}>{t(label)}</NavLink>)}<Link className="contract-nav-cta" to={`${base}/contact`} onClick={() => setMenu(false)}>{t("Let’s talk ")}<span aria-hidden="true">↗</span></Link></nav></header><main id="contract-main" tabIndex={-1} ref={main}><Routes><Route index element={<Home />} /><Route path="projects" element={<Projects />} /><Route path="projects/:slug" element={<Project />} /><Route path="services" element={<Services />} /><Route path="about" element={<About />} /><Route path="contact" element={<ConstructionQuote />} /><Route path="*" element={<section className="contract-page-intro contract-wrap"><h1>{t("Let’s get you home.")}</h1><Link to={base}>{t("Back to the demo homepage →")}</Link></section>} /></Routes></main><footer className="contract-footer contract-wrap"><div><Link to={base} className="contract-footer-name">{t("FORM & FIELD")}<span>{t("BUILDING CO.")}</span></Link><p>{t("Thoughtful building.")}<br />{t("Spaces for living.")}</p></div><nav aria-label={t("Demo footer")}>{navigation.map(([label, path]) => <Link key={path} to={`${base}${path}`}>{t(label)}</Link>)}</nav><div><p>{t("A website by ")}<Link to="/">{t("Coffeenet ↗")}</Link></p><p className="contract-footer-note">{t("A demonstration, not a trading building company.")}<br />{t("Real photography. Illustrative project stories.")}</p><a href="/demos/construction/credits.txt">{t("Photography credits")}</a></div></footer></div>
+}
+
+
+
